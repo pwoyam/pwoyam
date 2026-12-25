@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+<style>
+.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
+.type{animation:type 1.2s steps(24) both}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.z{animation:z 3s ease-in infinite;opacity:0}
+@keyframes z{20%{opacity:1}100%{opacity:0;transform:translate(26px,-48px)}}
+.breathe{animation:b 3s ease-in-out infinite;transform-origin:842px 420px}
+@keyframes b{50%{transform:scaleY(1.06)}}
+.float{animation:f 4s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-8px)}}
+.cur{animation:c 1s steps(1) infinite}
+@keyframes c{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.z{opacity:1}}
+</style>
+<defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3b7b0"/><stop offset=".55" stop-color="#c9d3f0"/><stop offset="1" stop-color="#b9e0d6"/></linearGradient>
+<path id="folder" d="M0 10Q0 0 10 0h26q5 0 8 4l5 5h37q10 0 10 10v48q0 10-10 10H10Q0 77 0 67z"/></defs>
+<rect width="1000" height="520" rx="28" fill="url(#w)"/>
+<rect width="1000" height="34" rx="17" fill="#fff" opacity=".55"/>
+<text x="24" y="23" font-size="14" font-weight="700" fill="#1d1d1f">zzoOS</text>
+<text x="86" y="23" font-size="14" fill="#1d1d1f">File   Edit   Nap</text>
+<text x="976" y="23" font-size="14" fill="#1d1d1f" text-anchor="end">@pwoyam</text>
+
+<rect x="48" y="70" width="640" height="340" rx="18" fill="#1e1e1f"/>
+<circle cx="74" cy="96" r="7" fill="#ff5f57"/><circle cx="98" cy="96" r="7" fill="#febc2e"/><circle cx="122" cy="96" r="7" fill="#28c840"/>
+<text x="368" y="101" font-size="13" fill="#a9a9ae" text-anchor="middle">pouya — zsh</text>
+<g class="m" fill="#f2f2f4">
+<text class="type" x="76" y="140"><tspan fill="#28c840">➜</tspan> whoami</text>
+<text class="type" style="animation-delay:1.2s" x="76" y="178" font-size="34" font-weight="700" fill="#54b4f7">Hi, I’m Pouya</text>
+<text class="type" style="animation-delay:2.4s" x="76" y="210" direction="rtl" text-anchor="end">سلام، خوش اومدی</text>
+<text class="type" style="animation-delay:3.6s" x="76" y="252"><tspan fill="#28c840">➜</tspan> cat stack.txt</text>
+<text class="type" style="animation-delay:4.8s" x="76" y="282" fill="#febc2e">Python · Flask · Telethon · JavaScript</text>
+<text class="type" style="animation-delay:6s" x="76" y="324"><tspan fill="#28c840">➜</tspan> open zzoDrive</text>
+<text class="type" style="animation-delay:7.2s" x="76" y="354" fill="#a9a9ae">Telegram → your own cloud drive ☁</text>
+<text class="type" style="animation-delay:8.4s" x="76" y="388"><tspan fill="#28c840">➜</tspan></text>
+<rect class="cur" x="100" y="373" width="10" height="19"/>
+</g>
+
+<g class="float"><use href="#folder" x="746" y="82" fill="#2b8fe0"/><rect x="746" y="101" width="96" height="58" rx="10" fill="#54b4f7"/><text x="794" y="183" font-size="14" text-anchor="middle" fill="#1d1d1f">zzoDrive</text></g>
+<g class="float" style="animation-delay:-2s"><use href="#folder" x="866" y="180" fill="#2b8fe0"/><rect x="866" y="199" width="96" height="58" rx="10" fill="#54b4f7"/><text x="914" y="281" font-size="14" text-anchor="middle" fill="#1d1d1f">ideas</text></g>
+
+<g class="breathe" fill="#3a3a3f">
+<ellipse cx="842" cy="388" rx="78" ry="42"/>
+<circle cx="788" cy="385" r="33"/>
+<path d="M760 372l3-34 24 20zM792 353l24-16 3 34z"/>
+<path d="M915 392q22 30-30 36h-60" fill="none" stroke="#3a3a3f" stroke-width="15" stroke-linecap="round"/>
+<path d="M770 386q7 6 14 0M796 386q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<circle cx="790" cy="398" r="3.5" fill="#f3b7b0"/>
+</g>
+<g font-weight="800" fill="#0a63d1"><text class="z" x="800" y="335" font-size="18">z</text><text class="z" style="animation-delay:1s" x="806" y="335" font-size="24">z</text><text class="z" style="animation-delay:2s" x="812" y="335" font-size="30">z</text></g>
+
+<rect x="300" y="440" width="400" height="60" rx="20" fill="#fff" opacity=".6"/>
+<g font-size="30" text-anchor="middle"><text x="345" y="481">🐍</text><text x="422" y="481">📁</text><text x="500" y="481">✈️</text><text x="578" y="481">☕</text><text x="655" y="481">🐈</text></g>
+</svg>
