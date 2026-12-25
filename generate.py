@@ -48,21 +48,24 @@ def demo():
                 "weeks": [{"contributionDays": cal[i:i + 7]} for i in range(0, len(cal), 7)]}}}
 
 def avatar(url, x, y, n=22, s=6):
-    """GitHub profile picture as animated pixels."""
+    """GitHub profile picture as red pixels."""
     if not url:
         return ""
-    from PIL import Image
+    from PIL import Image, ImageOps
     with urllib.request.urlopen(url, timeout=30) as r:
         img = Image.open(io.BytesIO(r.read())).convert("RGBA")
-    bg = Image.new("RGBA", img.size, "#0e0707")
-    img = Image.alpha_composite(bg, img).convert("RGB").resize((n, n), Image.LANCZOS)
-    px = "".join(
-        f'<rect class="px" style="animation-delay:{(i + j) * .04 + (i * 7 + j * 13) % 9 * .03:.2f}s" '
-        f'x="{x+i*s}" y="{y+j*s}" width="{s-.5}" height="{s-.5}" fill="#%02x%02x%02x"/>' % img.getpixel((i, j))
-        for j in range(n) for i in range(n))
-    size = n * s
-    return (f'<g class="bob">{px}<rect x="{x-4}" y="{y-4}" width="{size+8}" height="{size+8}" fill="none" stroke="#e62222" stroke-width="2"/>'
-            f'<rect class="r scan" x="{x}" y="{y}" width="{size}" height="3"/></g>')
+    img = Image.alpha_composite(Image.new("RGBA", img.size, "black"), img).convert("L")
+    img = ImageOps.autocontrast(img.resize((n, n), Image.LANCZOS))
+    if sum(img.getpixel(p) for p in [(0, 0), (n-1, 0), (0, n-1), (n-1, n-1)]) > 512:
+        img = ImageOps.invert(img)  # light background blends into the card
+    shades = [None, "#4a1212", "#8f1b1b", "#e62222", "#ff6b6b"]
+    px = ""
+    for j in range(n):
+        for i in range(n):
+            c = shades[min(4, img.getpixel((i, j)) * 5 // 256)]
+            if c:
+                px += f'<rect class="px" style="animation-delay:{(i+j)*.04:.2f}s" x="{x+i*s}" y="{y+j*s}" width="{s-1}" height="{s-1}" fill="{c}"/>'
+    return f'<g class="bob">{px}</g>'
 
 # 5x7 pixel font
 FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.", """
@@ -110,8 +113,6 @@ def build(u):
 
     # hero
     o.append(f'<rect class="card" x="36" y="{y}" width="688" height="190" rx="8"/>')
-    for i in range(28):  # floating pixels
-        o.append(f'<rect class="r float" style="animation-delay:-{i*.7:.1f}s" x="{50+(i*97)%660}" y="{60+(i*53)%140}" width="3" height="3"/>')
     hero = [(24,0,18,6),(30,6,18,6),(18,12,24,12),(36,18,12,6),(12,30,24,24),(6,36,12,18),(30,30,18,12),(42,24,12,12),
             (36,36,18,6),(48,30,8,6),(12,54,12,24),(24,60,12,18),(6,78,24,8),(30,54,12,18),(36,72,18,8)]
     o.append(avatar(u.get("avatarUrl"), 52, 65))
