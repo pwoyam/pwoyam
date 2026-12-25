@@ -55,7 +55,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=pwoyam&bg_color=0D1117&color=FF6B6B&line=FF2D2D&point=FF4D4D&area=true&area_color=FF2D2D&hide_border=true"/>
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=pwoyam&bg_color=0D1117&color=FF6B6B&line=FF2D2D&point=FF4D4D&area=true&area_color=FF2D2D&hide_border=true" />
 </p>
 
 <br>
@@ -65,15 +65,6 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/pwoyam/pwoyam/output/github-contribution-grid-snake.svg" alt="Snake animation"/>
 </p>
-
-<!--
-برای فعال کردن انیمیشن مار (Snake):
-
-1. یک GitHub Action در این ریپو بساز
-2. از اکشن Platane/snk استفاده کن
-3. فایل تولید شده رو در مسیر زیر commit کن:
-   output/github-contribution-grid-snake.svg
--->
 
 <br>
 
