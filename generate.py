@@ -1,5 +1,5 @@
 """Builds profile.svg from live GitHub data. `python generate.py --demo` uses sample data."""
-import json, os, sys, textwrap, urllib.request
+import io, json, os, sys, textwrap, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
@@ -7,6 +7,7 @@ CFG = json.load(open("config.json", encoding="utf-8"))
 TODAY = datetime.now(timezone.utc).date()
 
 QUERY = """query($u:String!){ user(login:$u){
+  avatarUrl(size:200)
   repositories(first:100, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false,
                orderBy:{field:PUSHED_AT, direction:DESC}){
     nodes{ name description stargazerCount pushedAt primaryLanguage{name}
@@ -45,6 +46,23 @@ def demo():
             "contributionsCollection": {"totalCommitContributions": 148, "contributionCalendar": {
                 "totalContributions": 159,
                 "weeks": [{"contributionDays": cal[i:i + 7]} for i in range(0, len(cal), 7)]}}}
+
+def avatar(url, x, y, n=22, s=6):
+    """GitHub profile picture as animated pixels."""
+    if not url:
+        return ""
+    from PIL import Image
+    with urllib.request.urlopen(url, timeout=30) as r:
+        img = Image.open(io.BytesIO(r.read())).convert("RGBA")
+    bg = Image.new("RGBA", img.size, "#0e0707")
+    img = Image.alpha_composite(bg, img).convert("RGB").resize((n, n), Image.LANCZOS)
+    px = "".join(
+        f'<rect class="px" style="animation-delay:{(i + j) * .04 + (i * 7 + j * 13) % 9 * .03:.2f}s" '
+        f'x="{x+i*s}" y="{y+j*s}" width="{s-.5}" height="{s-.5}" fill="#%02x%02x%02x"/>' % img.getpixel((i, j))
+        for j in range(n) for i in range(n))
+    size = n * s
+    return (f'<g class="bob">{px}<rect x="{x-4}" y="{y-4}" width="{size+8}" height="{size+8}" fill="none" stroke="#e62222" stroke-width="2"/>'
+            f'<rect class="r scan" x="{x}" y="{y}" width="{size}" height="3"/></g>')
 
 # 5x7 pixel font
 FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.", """
@@ -96,9 +114,7 @@ def build(u):
         o.append(f'<rect class="r float" style="animation-delay:-{i*.7:.1f}s" x="{50+(i*97)%660}" y="{60+(i*53)%140}" width="3" height="3"/>')
     hero = [(24,0,18,6),(30,6,18,6),(18,12,24,12),(36,18,12,6),(12,30,24,24),(6,36,12,18),(30,30,18,12),(42,24,12,12),
             (36,36,18,6),(48,30,8,6),(12,54,12,24),(24,60,12,18),(6,78,24,8),(30,54,12,18),(36,72,18,8)]
-    o.append('<g transform="translate(80 82)"><g class="bob r">' +
-             "".join(f'<rect x="{a}" y="{b}" width="{c}" height="{d}"/>' for a,b,c,d in hero) +
-             '<rect class="blink" x="24" y="18" width="6" height="6" fill="#fff"/></g></g>')
+    o.append(avatar(u.get("avatarUrl"), 52, 65))
     name, end, s = pixel_text(CFG["display_name"], 200, 74, 480)
     o.append(f'<g class="r">{name}</g>')
     o.append(f'<rect class="w blink" x="{end:.1f}" y="74" width="{s:.1f}" height="{7*s:.1f}"/>')
@@ -209,6 +225,8 @@ text{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
 .px,.in{animation:fade .5s both}
 .blink{animation:blink 1.1s steps(1) infinite}
 .bob{animation:bob 1.4s steps(2) infinite}
+.scan{opacity:.55;animation:scan 3s linear infinite}
+@keyframes scan{50%{transform:translateY(129px)}}
 .float{opacity:.25;animation:float 6s ease-in-out infinite}
 .type{animation:type 2.5s steps(32) 1.2s both}
 .draw{stroke-dasharray:1;animation:draw 1.5s .5s both}
